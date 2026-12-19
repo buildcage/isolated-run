@@ -132,6 +132,15 @@ CVE-2026-78661
 CVE-2026-97045
 GO-2026-5932
 
+# Go net/http: DoS from a race on oversized HTTP/1 requests to a server. No Go
+# binary here serves HTTP: CoreDNS serves only DNS, gen-seccomp-profile prints
+# a fixed profile, and filesystem-audit reads only its own eBPF ring buffers.
+CVE-2026-97054
+
+# go.opentelemetry.io/otel: DoS through attribute truncation. Only CoreDNS
+# links it, and its Corefile loads no tracing plugin.
+CVE-2026-128085
+
 # --- library/isolated-run-universal ---
 # OpenSSL: QUIC/CMP/CMS/DTLS/RPK bugs and direct EVP_Cipher() misuse.
 # haproxy here only peeks at the raw TLS ClientHello for its SNI (mode tcp,
