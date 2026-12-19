@@ -19,7 +19,7 @@ ARG HAPROXY_BRANCH=3.4
 # Prepare dependencies: runc's official release binaries are already
 # statically linked (including libseccomp), so no compilation is needed,
 # only a checksum-pinned download (see docs/development.md).
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS deps
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS deps
 ARG RUNC_VERSION
 ARG RUNC_SHA256_AMD64
 ARG RUNC_SHA256_ARM64
@@ -96,11 +96,11 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 
 # The final image's qjs alone, for make test_unit_qjs, so the tests skip the
 # builds above. The final image does not build from it.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS qjs-test
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS qjs-test
 RUN apk add --no-cache quickjs-ng
 
 # Final image
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 LABEL org.opencontainers.image.title="isolated-run-proxy" \
       org.opencontainers.image.description="Network-isolated proxy for arbitrary GitHub Actions commands" \
