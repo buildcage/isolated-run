@@ -79263,7 +79263,7 @@ async function resolveProxyImage({ actionRef, actionRepo, proxyEngine }, env, de
 	let localOverride = await deps.readLocalImageOverride(env), { imageRef, pullPolicy } = localOverride ?? await resolveVerifiedImage({
 		actionRef,
 		actionRepo,
-		actionVersion: "2.8.1",
+		actionVersion: "2.8.2",
 		proxyEngine
 	}, deps);
 	return deps.log(`buildcage: proxy image: ${imageRef}`), {
