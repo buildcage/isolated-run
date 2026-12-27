@@ -18,7 +18,7 @@ jobs:
       # with an empty allowlist blocks everything, and nothing is attempted.
       - name: Produce output with an ephemeral filesystem
         id: sandboxed
-        uses: buildcage/isolated-run@3d04a98de7ee1112873549ff045e23e335f176b1 # v2.8.0
+        uses: buildcage/isolated-run@b4710a5123b662ced6b82a2ac0b38ad9f523db00 # v2.8.2
         with:
           filesystem-mode: ephemeral
           write-through: |
