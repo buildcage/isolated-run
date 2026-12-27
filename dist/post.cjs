@@ -198,7 +198,8 @@ function normalizeInputNames(env, names, lists = []) {
 		let legacyEnvName = inputEnvName(legacy), value = env[legacyEnvName] ?? "";
 		if (delete env[legacyEnvName], !value.trim()) continue;
 		let envName = inputEnvName(name), current = env[envName] ?? "";
-		current.trim() ? lists.includes(name) ? env[envName] = `${current}\n${value}` : current.trim() !== value.trim() && warnings.push(`Ignored ${legacy}, as ${name} is also set.`) : env[envName] = value;
+		current.trim() ? lists.includes(name) ? env[envName] = `${current}
+${value}` : current.trim() !== value.trim() && warnings.push(`Ignored ${legacy}, as ${name} is also set.`) : env[envName] = value;
 	}
 	return warnings;
 }
@@ -255,7 +256,7 @@ apiHost("sts"), `${apiHost("ec2", "ec2(-fips)?")}`, `${AMAZONAWS_DOMAINS}${AMAZO
 const ECR_REGISTRY_HOST = `\\.dkr\\.ecr(-fips)?\\.[a-z0-9-]+\\.${AMAZONAWS_DOMAINS}$`;
 `^git-codecommit(-fips)?\\.[a-z0-9-]+\\.${AMAZONAWS_DOMAINS}$|` + vpceHost("git-codecommit(-fips)?");
 const formName = (name) => name.split("").map((c) => `(${[c, ...new Set([c, c.toUpperCase()].map((l) => `%${l.charCodeAt(0).toString(16)}`))].join("|")})`).join("");
-formName("awsaccesskeyid"), formName("x-amz-credential"), RegExp(`${ECR_REGISTRY_HOST}|^[0-9]{12}\\.dkr-ecr\\.[a-z0-9-]+\\.on\\.aws\$`);
+formName("awsaccesskeyid"), formName("x-amz-credential"), RegExp(`${ECR_REGISTRY_HOST}|^[0-9]{12}\\.dkr-ecr\\.[a-z0-9-]+\\.on\\.aws$`);
 // src/lib/errors.ts
 var SandboxError = class extends ActionError {};
 // src/lib/filesystem-mode.ts
@@ -306,7 +307,8 @@ const LIST_INPUTS = [
 };
 function resolveWriteThroughInput({ writeThrough, writable, allowWrite }, notice) {
 	if (allowWrite.trim()) throw new SandboxError("allow_write: has been replaced by write-through:, which covers both filesystem modes. Rename the input; the path syntax is unchanged.", "ALLOW_WRITE_REMOVED");
-	return writable.trim() ? (notice("writable: is now called write-through:; writable: still works, but consider updating to write-through:."), writeThrough.trim() ? `${writeThrough}\n${writable}` : writable) : writeThrough;
+	return writable.trim() ? (notice("writable: is now called write-through:; writable: still works, but consider updating to write-through:."), writeThrough.trim() ? `${writeThrough}
+${writable}` : writable) : writeThrough;
 }
 function readFilesystemInputs(notice, getInput$5 = getInput) {
 	return {
@@ -676,7 +678,8 @@ function writeLedger(path, ledger) {
 	(0, node_fs.rmSync)(tmp, { force: !0 });
 	let fd = (0, node_fs.openSync)(tmp, node_fs.constants.O_WRONLY | node_fs.constants.O_CREAT | node_fs.constants.O_EXCL | node_fs.constants.O_NOFOLLOW, 384);
 	try {
-		(0, node_fs.writeSync)(fd, `${JSON.stringify(ledger, null, 2)}\n`);
+		(0, node_fs.writeSync)(fd, `${JSON.stringify(ledger, null, 2)}
+`);
 	} finally {
 		(0, node_fs.closeSync)(fd);
 	}
@@ -1007,7 +1010,7 @@ function unpinnableMessage(command, refusal, persisting) {
 		let { candidate, real } = refusal;
 		return `'${command}' on PATH, ${candidate}, ${real === candidate ? "is" : `leads to ${real},`} under ${under(real)}, ${tail} it has to be a file no sandboxed command can replace.`;
 	}
-	return `'${command}' is on PATH only in directories a sandboxed command can write to or reach through a symlink it can repoint (${persisting.join(", ")}). This action runs it outside the sandbox, so it has to be found in a \$PATH directory outside those paths.`;
+	return `'${command}' is on PATH only in directories a sandboxed command can write to or reach through a symlink it can repoint (${persisting.join(", ")}). This action runs it outside the sandbox, so it has to be found in a $PATH directory outside those paths.`;
 }
 function pinHostCommands(paths, env, deps = realFindCommandDeps) {
 	for (let command of PINNED_COMMANDS) {
