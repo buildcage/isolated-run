@@ -29,7 +29,7 @@ jobs:
       # file. With fail-on-unexpected-file-access: true, that would fail the
       # step.
       - name: Check what an install touches against a baseline
-        uses: buildcage/isolated-run@3d04a98de7ee1112873549ff045e23e335f176b1 # v2.8.0
+        uses: buildcage/isolated-run@b4710a5123b662ced6b82a2ac0b38ad9f523db00 # v2.8.2
         with:
           proxy-mode: restrict
           allowed-url-rules: |

@@ -16,7 +16,7 @@ jobs:
       # the Job Summary's "Switch to restrict mode" section lists them as
       # allowed-url-rules.
       - name: Discover required URLs with isolated-run
-        uses: buildcage/isolated-run@3d04a98de7ee1112873549ff045e23e335f176b1 # v2.8.0
+        uses: buildcage/isolated-run@b4710a5123b662ced6b82a2ac0b38ad9f523db00 # v2.8.2
         with:
           proxy-mode: audit
           proxy-engine: inspect
