@@ -22,7 +22,7 @@ ARG RUNC_SHA256_AMD64=84da88622bbfa6dcccf52262ef52e81847ff5831190be71fdc7db1358b
 # renovate: datasource=github-release-attachments depName=opencontainers/runc digestVersion=v1.6.0
 ARG RUNC_SHA256_ARM64=604f08e0fabd63a58853210cee48f1edd16aa79bbef15a1a7d8f07f9f4fe2f72
 
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS deps
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS deps
 ARG RUNC_VERSION
 ARG RUNC_SHA256_AMD64
 ARG RUNC_SHA256_ARM64
@@ -59,7 +59,7 @@ COPY docker/filesystem-audit/ ./
 RUN go generate ./... && \
     CGO_ENABLED=0 GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" -o /out/filesystem-audit .
 
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 RUN apk add --no-cache bash util-linux iproute2 findutils jq
 
