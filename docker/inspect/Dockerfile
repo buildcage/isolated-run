@@ -47,7 +47,7 @@ RUN apk add --no-cache curl libcap-utils && \
 # build time; see gen-seccomp-profile/main.go for why. Pure Go
 # (CGO_ENABLED=0), so this cross-compiles natively via BUILDPLATFORM
 # without needing QEMU.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS gen-seccomp-profile-build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS gen-seccomp-profile-build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -64,7 +64,7 @@ RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" collect-go-licenses.
 # docker/filesystem-audit/main.go. bpf2go compiles its eBPF object with clang
 # (architecture-independent, -target bpfel) and embeds it, so the Go loader
 # cross-compiles via BUILDPLATFORM without QEMU.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS filesystem-audit-build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS filesystem-audit-build
 # The toolchain is not pinned: an Alpine branch serves only the latest build of
 # each package, so a pinned version would stop the build at its next fix. The
 # digest above picks the branch, so a digest bump can bring a newer clang; the
