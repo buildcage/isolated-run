@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
 
 import { stripSandboxMachinery } from "../test/filesystem-audit.ts";
@@ -36,8 +36,8 @@ const jsonlArb = fc
   .map((rs) => rs.map((r) => JSON.stringify(r)).join("\n"));
 
 describe("stripSandboxMachinery: properties", () => {
-  it("never emits more lines than it got, and keeps them all without an anchor", () => {
-    fc.assert(
+  it("never emits more lines than it got, and keeps them all without an anchor", async () => {
+    await fc.assert(
       fc.property(jsonlArb, (jsonl) => {
         const outLines = stripSandboxMachinery(jsonl, BASE).split("\n").filter(Boolean);
         const inLines = jsonl.split("\n").filter(Boolean);
@@ -51,9 +51,9 @@ describe("stripSandboxMachinery: properties", () => {
     );
   });
 
-  it("after the anchor, keeps every record but the init's and the shell's reads of its script", () => {
+  it("after the anchor, keeps every record but the init's and the shell's reads of its script", async () => {
     const script = `${BASE}/sandbox-x/exec/run-script.sh`;
-    fc.assert(
+    await fc.assert(
       fc.property(jsonlArb, (jsonl) => {
         type R = {
           pid?: number;
@@ -85,8 +85,8 @@ describe("stripSandboxMachinery: properties", () => {
     );
   });
 
-  it("tolerates arbitrary text without throwing", () => {
-    fc.assert(
+  it("tolerates arbitrary text without throwing", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         expect(() => stripSandboxMachinery(s, BASE)).not.toThrow();
       }),

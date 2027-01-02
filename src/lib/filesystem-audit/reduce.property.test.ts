@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
 
 import {
@@ -62,8 +62,8 @@ const ms = (m: string, sec: string, milli: string): number =>
   (Number(m) * 60 + Number(sec)) * 1000 + Number(milli);
 
 describe("createAuditSummary: properties", () => {
-  it("always leads with the heading and emits only well-formed rows", () => {
-    fc.assert(
+  it("always leads with the heading and emits only well-formed rows", async () => {
+    await fc.assert(
       fc.property(jsonlArb, (text) => {
         const md = renderFilesystemAuditSummary(text, PREFIXES);
         expect(md.startsWith("\n## Filesystem Activity Report")).toBe(true);
@@ -76,8 +76,8 @@ describe("createAuditSummary: properties", () => {
     );
   });
 
-  it("adds no rows for the times: the same rows print with or without them", () => {
-    fc.assert(
+  it("adds no rows for the times: the same rows print with or without them", async () => {
+    await fc.assert(
       fc.property(recordsArb, (rs) => {
         const untimed = rs.map(({ time: _t, ...r }) => r);
         const strip = (row: string): string => row.replace(TIME, "").trim().replace(/\s+/g, " ");
@@ -92,7 +92,7 @@ describe("createAuditSummary: properties", () => {
     );
   });
 
-  it("orders rows by first access, each span forward, untimed rows last", () => {
+  it("orders rows by first access, each span forward, untimed rows last", async () => {
     // The recording's own order, with times rising along it as the tracer
     // stamps them; missing or damaged times stay where they fell.
     const risingArb = recordsArb.map((rs) => {
@@ -104,7 +104,7 @@ describe("createAuditSummary: properties", () => {
       let i = 0;
       return jsonl(...rs.map((r) => (stamped(r.time) ? { ...r, time: times[i++] } : r)));
     });
-    fc.assert(
+    await fc.assert(
       fc.property(risingArb, (text) => {
         let prev = -1;
         let untimedSeen = false;
@@ -124,15 +124,15 @@ describe("createAuditSummary: properties", () => {
     );
   });
 
-  it("tolerates arbitrary text without throwing", () => {
-    fc.assert(
+  it("tolerates arbitrary text without throwing", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         expect(() => renderFilesystemAuditSummary(s, PREFIXES)).not.toThrow();
       }),
     );
   });
 
-  it("drops walked directories exactly as comparing every pair would", () => {
+  it("drops walked directories exactly as comparing every pair would", async () => {
     // The definition, checked pair by pair: a bare line goes when the same
     // command has a line strictly below it, or its own "dir/**" line (as a kept
     // directory folded loose has), and those lines carry all its flags.
@@ -189,7 +189,7 @@ describe("createAuditSummary: properties", () => {
         )
         .map((fs) => fs.flat()),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(lineArb, { maxLength: 15 }), (ls) => {
         const lines = new Map(ls.map((l) => [keyOf(l.comm, l.path), l]));
         const got = dropWalkedDirs(new Set(lines.keys()), (k) => lines.get(k)!.flags);
