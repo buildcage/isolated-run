@@ -12,7 +12,7 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/driver-helpers.sh"
 
 # renovate: datasource=docker depName=alpine
-ALPINE_IMAGE="alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+ALPINE_IMAGE="alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
 
 SUFFIX="launch-test-$$"
 CONTAINER_NAME="buildcage-proxy-${SUFFIX}"

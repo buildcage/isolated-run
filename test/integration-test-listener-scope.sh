@@ -18,7 +18,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/driver-helpers.sh"
 # The probe containers below. Pinned like every fixture Dockerfile, so a
 # moving tag can't fail a run for a reason the sandbox had no part in.
 # renovate: datasource=docker depName=alpine
-ALPINE_IMAGE="alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+ALPINE_IMAGE="alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
 
 # A UDP nc -z probe can't tell a DROPped packet apart from an unopened port:
 # both look like silence, since neither sends back an ICMP rejection.
