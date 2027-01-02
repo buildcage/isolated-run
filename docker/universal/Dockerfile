@@ -1,9 +1,9 @@
 # renovate: datasource=github-release-attachments depName=opencontainers/runc
-ARG RUNC_VERSION=v1.6.0
-# renovate: datasource=github-release-attachments depName=opencontainers/runc digestVersion=v1.6.0
-ARG RUNC_SHA256_AMD64=84da88622bbfa6dcccf52262ef52e81847ff5831190be71fdc7db1358bd199a4
-# renovate: datasource=github-release-attachments depName=opencontainers/runc digestVersion=v1.6.0
-ARG RUNC_SHA256_ARM64=604f08e0fabd63a58853210cee48f1edd16aa79bbef15a1a7d8f07f9f4fe2f72
+ARG RUNC_VERSION=v1.6.1
+# renovate: datasource=github-release-attachments depName=opencontainers/runc digestVersion=v1.6.1
+ARG RUNC_SHA256_AMD64=6365b6142b042ad76e8bee7e9d2e55713f6ff67e7a764590257fc70b1a63fac8
+# renovate: datasource=github-release-attachments depName=opencontainers/runc digestVersion=v1.6.1
+ARG RUNC_SHA256_ARM64=ee5749fa3e7478e8579c4c74db8d83f1a3636ce89f9527a83b573b468ab6eca5
 
 # renovate: datasource=github-release-attachments depName=coredns/coredns
 ARG COREDNS_VERSION=v1.15.0
