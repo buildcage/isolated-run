@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
 
 import { BIT } from "./record.ts";
@@ -59,8 +59,8 @@ function linear(rules: ExpectedRule[], program: string, path: string): string | 
 }
 
 describe("RuleMatcher", () => {
-  it("takes each access by the rule trying every rule in order would", () => {
-    fc.assert(
+  it("takes each access by the rule trying every rule in order would", async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.tuple(fc.constantFrom("*", "/bin/a"), globArb), {
           minLength: 1,

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
 
 import { escapeForDisplay, escapePath } from "./escape.ts";
@@ -14,8 +14,8 @@ const pathArb = fc
   .map((cs) => `/${cs.join("/")}`);
 
 describe("rulesToAdd", () => {
-  it("writes a rule that reads back and takes the program and path it was written for", () => {
-    fc.assert(
+  it("writes a rule that reads back and takes the program and path it was written for", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(nameArb.map(escapeForDisplay), pathArb.map(escapePath)),
         fc.oneof(
