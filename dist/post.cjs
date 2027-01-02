@@ -165,7 +165,7 @@ function getState(name) {
 function escapeData(message) {
 	return message.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 }
-function createAnnotation(enabled) {
+const annotate = function(enabled) {
 	return enabled ? {
 		notice(message) {
 			console.log(`::notice::${escapeData(message)}`);
@@ -181,8 +181,7 @@ function createAnnotation(enabled) {
 		warning() {},
 		error() {}
 	};
-}
-const annotate = createAnnotation(!0);
+}(!0);
 // src/core/lib/actions/input-names.ts
 function inputEnvName(name) {
 	return `INPUT_${name.replace(/ /g, "_").toUpperCase()}`;
@@ -354,7 +353,6 @@ function hostCommandEnv(command, env = process.env) {
 		PATH: pinnedPathEnvs.get(command) ?? "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 	};
 }
-// src/lib/container.ts
 const CONTAINER_NAME_PATTERN = /^buildcage-proxy-[0-9a-f]{8}$/;
 function isValidContainerName(name) {
 	return CONTAINER_NAME_PATTERN.test(name);
@@ -457,9 +455,7 @@ function readPid(readFile, pidFilePath) {
 function isTracer(pid, readFile) {
 	try {
 		return readFile(`/proc/${pid}/comm`).startsWith("filesystem-audi");
-	} catch {
-		return;
-	}
+	} catch {}
 }
 // src/lib/retry-briefly.ts
 function retryBriefly(fn, options = {}) {
@@ -838,14 +834,11 @@ function takePinningForPost(env, scratchBase = SANDBOX_SCRATCH_BASE) {
 function isAtOrUnder(path, ancestor) {
 	return path === ancestor || path.startsWith(ancestor.endsWith("/") ? ancestor : `${ancestor}/`);
 }
-// src/lib/sandbox/symlinks.ts
 const realSymlinkDeps = {
 	lstat: (path) => {
 		try {
 			return (0, node_fs.lstatSync)(path);
-		} catch {
-			return;
-		}
+		} catch {}
 	},
 	readlink: (path) => (0, node_fs.readlinkSync)(path)
 };
@@ -897,6 +890,7 @@ function hasDotDotAfterStart(path) {
 	for (; ["..", "."].includes(parts[start]) || start > 0 && parts[start] === "";) start++;
 	return parts.slice(start).includes("..");
 }
+// src/lib/sandbox/write-through.ts
 const ALLOWED_WRITE_THROUGH_VARS = [
 	"HOME",
 	"GITHUB_WORKSPACE",
@@ -1045,7 +1039,7 @@ async function stopProxyContainer({ containerName, projectName }) {
 		})
 	});
 }
-function main() {
+process.argv[1] && (0, node_fs.realpathSync)(process.argv[1]) === (0, node_url.fileURLToPath)(require("url").pathToFileURL(__filename).href) && function() {
 	normalizeInputNames(process.env, ACTION_INPUTS, CONFIG_FILE_INPUTS.lists);
 	let saved = takePinningForPost(process.env);
 	pinHostCommands(pinningPaths(() => saved?.writeThrough ?? readFilesystemInputs(() => {}).writeThroughInput, process.env, saved?.baseDir ?? workingDirectoryOf(process.env)), process.env);
@@ -1054,5 +1048,4 @@ function main() {
 		ephemeralRoots: getState("ephemeral_overlay_roots")
 	}, process.env, annotate);
 	targets && stopProxyContainer(targets);
-}
-process.argv[1] && (0, node_fs.realpathSync)(process.argv[1]) === (0, node_url.fileURLToPath)(require("url").pathToFileURL(__filename).href) && main();
+}();
