@@ -87,12 +87,12 @@ RUN CGO_ENABLED=0 GOARCH="${TARGETARCH}" collect-go-licenses.sh /out/licenses/fi
 FROM --platform=$BUILDPLATFORM ghcr.io/pnpm/pnpm:11@sha256:e26f380828856f205feaaf42abd157df9ce41bc8e17b662eeaa3379a9638dee0 AS qjs-build
 WORKDIR /build
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm install --frozen-lockfile --ignore-scripts
+# No cache mount on /pnpm/store: node_modules/.bin/node links into it, so the
+# store has to stay in the layer for the build below.
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY rolldown.scripts.config.js ./
 COPY src/core/ ./src/core/
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm run build:qjs
+RUN pnpm run build:qjs
 
 # The final image's qjs alone, for make test_unit_qjs, so the tests skip the
 # builds above. The final image does not build from it.
